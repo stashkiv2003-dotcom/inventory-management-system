@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Інтелектуальна система управління товарними запасами</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <nav>
+      <div class="logo">Inventory<span>Project</span></div>
+      <div class="nav-links">
+        <a href="#dashboard">Дашборд</a>
+        <a href="#architecture">Архітектура</a>
+        <a href="#recommendations">Рекомендації</a>
+      </div>
+    </nav>
+
+    <section class="hero-content">
+      <div>
+        <p class="eyebrow">Демонстраційна реалізація дипломної системи</p>
+        <h1>Інтелектуальна підтримка прийняття рішень в управлінні товарними запасами</h1>
+        <p class="hero-text">
+          Система аналізує продажі, залишки на складах, зовнішні фактори та прогнозує попит
+          в умовах волатильного ринку. На основі прогнозу вона формує рекомендації щодо закупівель,
+          ризиків дефіциту та оптимального рівня запасів.
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#dashboard">Перейти до демонстрації</a>
+          <a class="btn secondary" href="#architecture">Подивитись архітектуру</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="pulse"></div>
+        <h3>Поточний стан системи</h3>
+        <p>Модель прогнозування активна</p>
+        <div class="metric-row">
+          <span>Точність прогнозу</span>
+          <strong id="accuracy">91.4%</strong>
+        </div>
+        <div class="metric-row">
+          <span>Ризик дефіциту</span>
+          <strong id="riskLevel">Середній</strong>
+        </div>
+        <div class="metric-row">
+          <span>Останнє оновлення</span>
+          <strong id="updateTime">сьогодні</strong>
+        </div>
+      </div>
+    </section>
+  </header>
+
+  <main>
+    <section id="dashboard" class="section">
+      <div class="section-title">
+        <p class="eyebrow">Dashboard</p>
+        <h2>Демонстрація прогнозування попиту</h2>
+        <p>
+          Оберіть товарну категорію та рівень волатильності попиту. Система автоматично перерахує
+          прогноз, оцінить ризики та сформує рекомендації для менеджера із закупівель.
+        </p>
+      </div>
+
+      <div class="controls">
+        <label>
+          Категорія товарів
+          <select id="categorySelect">
+            <option value="electronics">Електроніка</option>
+            <option value="food">Продукти харчування</option>
+            <option value="clothes">Одяг</option>
+            <option value="pharma">Аптечні товари</option>
+          </select>
+        </label>
+
+        <label>
+          Волатильність попиту
+          <input id="volatilityRange" type="range" min="1" max="10" value="5" />
+          <span id="volatilityValue">5</span>
+        </label>
+
+        <button id="runForecast" class="btn primary">Запустити прогнозування</button>
+      </div>
+
+      <div class="grid dashboard-grid">
+        <article class="card kpi">
+          <span class="icon">📈</span>
+          <p>Прогноз попиту</p>
+          <h3 id="forecastDemand">1240 од.</h3>
+          <small>на наступний період</small>
+        </article>
+        <article class="card kpi">
+          <span class="icon">📦</span>
+          <p>Поточний запас</p>
+          <h3 id="currentStock">980 од.</h3>
+          <small>на складах</small>
+        </article>
+        <article class="card kpi">
+          <span class="icon">⚠️</span>
+          <p>Ризик дефіциту</p>
+          <h3 id="shortageRisk">21%</h3>
+          <small>за поточних умов</small>
+        </article>
+        <article class="card kpi">
+          <span class="icon">🛒</span>
+          <p>Рекомендоване замовлення</p>
+          <h3 id="recommendedOrder">360 од.</h3>
+          <small>для стабілізації запасів</small>
+        </article>
+      </div>
+
+      <div class="grid two-columns">
+        <article class="card">
+          <div class="card-header">
+            <h3>Графік попиту та прогнозу</h3>
+            <span class="badge">ML Forecast</span>
+          </div>
+          <canvas id="forecastChart" width="900" height="420"></canvas>
+        </article>
+
+        <article id="recommendations" class="card">
+          <div class="card-header">
+            <h3>Рекомендації системи</h3>
+            <span class="badge warning">Decision Support</span>
+          </div>
+          <ul id="recommendationList" class="recommendations"></ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="architecture" class="section light">
+      <div class="section-title">
+        <p class="eyebrow">System model</p>
+        <h2>Логіка роботи інтелектуальної системи</h2>
+      </div>
+
+      <div class="pipeline">
+        <div class="pipeline-step">
+          <span>1</span>
+          <h3>Вхідні дані</h3>
+          <p>Продажі, залишки, постачання, сезонність, погода, акції, економічні фактори.</p>
+        </div>
+        <div class="pipeline-arrow">→</div>
+        <div class="pipeline-step">
+          <span>2</span>
+          <h3>Препроцесинг</h3>
+          <p>Очищення, нормалізація, агрегація часових рядів та формування ознак.</p>
+        </div>
+        <div class="pipeline-arrow">→</div>
+        <div class="pipeline-step">
+          <span>3</span>
+          <h3>Прогнозування</h3>
+          <p>Модель аналізує історичні дані та зовнішні фактори для прогнозу попиту.</p>
+        </div>
+        <div class="pipeline-arrow">→</div>
+        <div class="pipeline-step">
+          <span>4</span>
+          <h3>Рекомендації</h3>
+          <p>Система визначає ризики, оптимальний запас і рекомендований обсяг закупівлі.</p>
+        </div>
+      </div>
+
+      <div class="architecture-box">
+        <div class="module source">ERP / CRM / Склад</div>
+        <div class="connector"></div>
+        <div class="module process">Модуль обробки даних</div>
+        <div class="connector"></div>
+        <div class="module model">ML-модель прогнозування</div>
+        <div class="connector"></div>
+        <div class="module decision">Модуль підтримки рішень</div>
+        <div class="connector"></div>
+        <div class="module user">Dashboard / API</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>BohdanProject Demo · дипломна реалізація системи управління товарними запасами</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
